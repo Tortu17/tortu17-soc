@@ -1,194 +1,175 @@
-<!DOC
-
-<div class="tile tile-purple"><h3>Réponse aux incidents</h3><p>Intervention en cas d’attaque ou de fuite de données.</p></div>
-          </div>
-      </div>
-    </section>
-
-    <section id="response-plan" class="tab-content">
-      <div class="card">
-        <h2 class="card-title">Plan de réponse à incident</h2>
-        <div class="steps">
-          <div class="tile tile-blue"><h3>Préparation</h3><p>Rôles, contacts d’urgence et outils prêts avant l’incident.</p></div>
-          <div class="tile tile-red"><h3>Isolation</h3><p>Déconnecter du réseau les machines compromises.</p></div>
-          <div class="tile tile-orange"><h3>Analyse</h3><p>Consulter les journaux et analyser les empreintes de fichiers.</p></div>
-          <div class="tile tile-purple"><h3>Éradication</h3><p>Supprimer les portes dérobées et changer les mots de passe.</p></div>
-          <div class="tile tile-green"><h3>Restauration</h3><p>Restaurer depuis des sauvegardes saines.</p></div>
-          <div class="tile tile-blue"><h3>Communication et bilan</h3><p>Prévenir la direction, les clients et la CNIL sous 72 h si des données personnelles sont touchées. Rédiger le retour d’expérience.</p></div>
-          </div>
-      </div>
-    </section>
-
-    <section id="writeups" class="tab-content">
-      <div class="card">
-        <h2 class="card-title">Parcours 30 jours & Comptes-rendus (Write-ups)</h2>
-        <p class="muted">Entraînement pratique et légal en cybersécurité. Progression vérifiée en direct sur mon profil officiel : <a href="https://tryhackme.com" target="_blank" rel="noopener noreferrer">https://tryhackme.com</a></p>
-
-        <div class="steps">
-          <div class="tile tile-green">
-            <h3>Jour 1 / 30 — TryHackMe : Offensive Security Intro (FakeBank)</h3>
-            <p><strong>Objectif :</strong> Identifier une page d’administration cachée sur une application web de test.</p>
-            <p><strong>Outil & Méthode :</strong> Scan de répertoires en ligne de commande avec <code>dirb http://fakebank.thm</code>, permettant de découvrir l'URL non protégée <code>/bank-transfer</code>.</p>
-            <p><strong>Correction recommandée :</strong> Mettre en place une authentification forte et un contrôle d'accès côté serveur sur toutes les routes sensibles.</p>
-          </div>
-
-          <div class="tile tile-blue">
-            <h3>Jour 2 / 30 — TryHackMe : Linux Fundamentals Part 1 (100 %)</h3>
-            <p><strong>Objectif :</strong> Maîtriser la navigation en ligne de commande Linux, la recherche dans les journaux et les opérateurs shell.</p>
-            <p><strong>Commandes pratiquées :</strong> Exploration avec <code>ls</code>, <code>cd</code> et <code>cat</code> ; extraction d’une trace dans un fichier journal serveur avec <code>grep "THM" access.log</code> ; enchaînement et redirection avec <code>&amp;&amp;</code> et <code>&gt;&gt;</code>.</p>
-            <p><strong>Apport cybersécurité :</strong> Capacité à inspecter rapidement un système Linux et filtrer des fichiers de logs lors d’une analyse d’incident.</p>
-          </div>
-
-          <div class="tile tile-orange">
-            <h3>Jour 2 / 30 (Bonus) — TryHackMe : Defensive Security Intro (100 %)</h3>
-            <p><strong>Objectif :</strong> Détecter, analyser et bloquer en temps réel une attaque de reconnaissance sur un tableau de bord SOC.</p>
-            <p><strong>Actions SOC :</strong> Identification de l’IP attaquante (<code>32.122.195.63</code>) dans les alertes SIEM, suivi des pages découvertes, puis déploiement de 3 contre-mesures (blocage IP, limitation de débit et protection WAF).</p>
-            <p><strong>Lien direct :</strong> Mise en pratique réelle des compétences présentées dans les onglets <em>Journal SIEM</em> et <em>Plan de réponse</em> de ce portfolio.</p>
-          </div>
-
-<div class="tile tile-purple">
-            <h3>Jour 3 / 30 — TryHackMe : What is Networking? (100 %)</h3>
-            <p><strong>Objectif :</strong> Maîtriser l’adressage IPv4/IPv6, les adresses MAC, l’usurpation d’identité matérielle et le protocole ICMP.</p>
-            <p><strong>Pratique réalisée :</strong> Contournement d’un filtrage Wi-Fi par usurpation d’adresse MAC (<em>MAC Spoofing</em>) et test de connectivité serveur via <code>ping 8.8.8.8</code> (ICMP).</p>
-            <p><strong>Recommandation SOC :</strong> Ne jamais se fier uniquement au filtrage MAC pour protéger un accès réseau ; exiger un chiffrement WPA2/WPA3 et une authentification forte.</p>
-          </div>TYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'none'; base-uri 'none'">
-  <title>Tortu17 SOC Platform</title>
+  <title>Tortu17 — SOC & Cybersécurité</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
     <header class="header">
       <div class="logo-area">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
+        <span style="font-size:2rem;">🛡️</span>
         <div>
           <h1 class="logo-title">Tortu17 SOC Platform</h1>
-          <p class="logo-subtitle">Cabinet d’audit et de protection numérique pour entreprises</p>
+          <p class="logo-subtitle">Cabinet d’audit, supervision SOC et protection numérique</p>
         </div>
       </div>
-      <div class="status-badge"><span class="status-dot"></span> Mode démo</div>
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>Surveillance active</span>
+      </div>
     </header>
 
-    <nav class="nav-tabs" aria-label="Sections">
-      <button class="tab-btn active" data-tab="threat">🔍 Analyse de fichiers</button>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="scanner">🔍 Analyse de fichiers</button>
       <button class="tab-btn" data-tab="siem">📜 Journal SIEM</button>
-      <button class="tab-btn" data-tab="audit">🌐 Ports réseau</button>
+      <button class="tab-btn" data-tab="ports">🌐 Ports réseau</button>
       <button class="tab-btn" data-tab="entropy">🔐 Entropie</button>
-      <button class="tab-btn" data-tab="ticketing">📋 Signalement</button>
-      <button class="tab-btn" data-tab="services">💼 Offres</button>
-      <button class="tab-btn" data-tab="response-plan">🚨 Plan de réponse</button>
-      <button class="tab-btn" data-tab="writeups">🎓 Parcours & Write-ups</button>
+      <button class="tab-btn" data-tab="report">📋 Signalement</button>
+      <button class="tab-btn" data-tab="offres">💼 Offres</button>
+      <button class="tab-btn" data-tab="ir">🚨 Plan de réponse</button>
+      <button class="tab-btn" data-tab="writeups">🧭 Parcours &amp; Write-ups</button>
     </nav>
 
-    <section id="threat" class="tab-content active">
+    <section id="scanner" class="tab-content active">
       <div class="card">
-        <h2 class="card-title">Empreinte SHA-256 d’un fichier</h2>
-        <p class="muted">Le calcul se fait dans votre navigateur. Le fichier n’est envoyé nulle part.</p>
-        <div class="dropzone" id="dropZone">
-          <input type="file" id="fileInput" aria-label="Choisir un fichier" hidden />
+        <h2 class="card-title">Analyse d’empreinte SHA-256</h2>
+        <p class="muted">Vérifiez localement l’intégrité d’un fichier sans l’envoyer sur Internet.</p>
+        <div class="dropzone">
           <label for="fileInput" class="drop-label">
             <span class="drop-icon">📁</span>
-            <span class="drop-text">Glissez-déposez un fichier ici ou <strong>parcourez</strong></span>
-            <span class="file-name" id="fileName">Aucun fichier sélectionné</span>
+            <span>Cliquez pour sélectionner un fichier à analyser</span>
+            <span id="fileName" class="file-name">Aucun fichier sélectionné</span>
           </label>
+          <input type="file" id="fileInput" hidden>
         </div>
-        <pre id="hash-result" class="result" hidden></pre>
+        <div id="hash-result" class="result" hidden></div>
         <div class="row">
-          <button class="btn btn-danger" id="eicarBtn">Tester avec la signature EICAR</button>
-          <button class="btn btn-danger" id="sos-btn">Déclencher une alerte SOS</button>
+          <button id="eicarBtn" class="btn btn-primary">Tester la signature EICAR</button>
+          <button id="sos-btn" class="btn btn-danger">🚨 Alerte SOS</button>
         </div>
-        <p class="muted small">EICAR est une chaîne de test inoffensive reconnue par tous les antivirus. Ici, la détection compare l’empreinte à une petite liste locale : c’est une démonstration, pas un antivirus.</p>
       </div>
     </section>
 
     <section id="siem" class="tab-content">
       <div class="card">
-        <h2 class="card-title">Journal d’événements</h2>
-        <div id="logs-container" class="logs" aria-live="polite">
-          <p class="empty">Aucun événement. Analysez un fichier ou envoyez un signalement.</p>
-          </div>
+        <h2 class="card-title">Journal des événements (SIEM)</h2>
+        <p class="muted">Historique temps réel des analyses et alertes déclenchées.</p>
+        <div id="logs-container" class="logs">
+          <div class="log-entry empty">Aucun événement enregistré pour le moment.</div>
+        </div>
       </div>
     </section>
 
-    <section id="audit" class="tab-content">
+    <section id="ports" class="tab-content">
       <div class="card">
-        <h2 class="card-title">Ports à surveiller</h2>
-        <p class="muted">Un navigateur ne peut pas scanner un réseau. Voici les ports les plus souvent exposés par erreur, à vérifier avec un outil comme Nmap.</p>
+        <h2 class="card-title">Surveillance des ports critiques</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Port</th><th>Service</th><th>Risque</th></tr></thead>
             <tbody>
-              <tr><td>21</td><td>FTP</td><td>Identifiants en clair</td></tr>
-              <tr><td>22</td><td>SSH</td><td>Force brute : clés + pas de mot de passe</td></tr>
-              <tr><td>23</td><td>Telnet</td><td>Aucun chiffrement : à désactiver</td></tr>
-              <tr><td>445</td><td>SMB</td><td>Propagation de ransomwares</td></tr>
-              <tr><td>3306</td><td>MySQL</td><td>Base de données jamais publique</td></tr>
-              <tr><td>3389</td><td>RDP</td><td>Cible n°1 des attaques d’accès à distance</td></tr>
+              <tr><td>21</td><td>FTP</td><td>Transfert non chiffré</td></tr>
+              <tr><td>22</td><td>SSH</td><td>Accès distant (force brute)</td></tr>
+              <tr><td>23</td><td>Telnet</td><td>Protocole obsolète en clair</td></tr>
+              <tr><td>445</td><td>SMB</td><td>Propagation de rançongiciels</td></tr>
+              <tr><td>3306</td><td>MySQL</td><td>Exposition base de données</td></tr>
+              <tr><td>3389</td><td>RDP</td><td>Prise de contrôle bureau à distance</td></tr>
             </tbody>
           </table>
-          </div>
+        </div>
       </div>
     </section>
 
     <section id="entropy" class="tab-content">
       <div class="card">
-        <h2 class="card-title">Entropie d’un fichier</h2>
-        <p class="muted">Mesure le caractère aléatoire des octets (0 à 8). Une valeur proche de 8 indique un fichier chiffré ou compressé, signe possible d’un ransomware.</p>
-        <div class="dropzone">
-          <input type="file" id="entropyInput" aria-label="Choisir un fichier à mesurer">
-        </div>
-        <pre id="entropy-result" class="result" hidden></pre>
+        <h2 class="card-title">Détection de chiffrement (Entropie de Shannon)</h2>
+        <p class="muted">Mesure le degré de désordre d’un fichier (un score proche de 8/8 indique un chiffrement ou une compression).</p>
+        <input type="file" id="entropyInput">
+        <div id="entropy-result" class="result" hidden style="margin-top:14px;"></div>
       </div>
     </section>
 
-    <section id="ticketing" class="tab-content">
+    <section id="report" class="tab-content">
       <div class="card">
-        <h2 class="card-title">Signalement et demande d’intervention</h2>
-        <form id="incident-form" class="form" novalidate>
+        <h2 class="card-title">Signaler un incident de sécurité</h2>
+        <form id="incident-form" class="form">
           <div>
-            <label for="company">Nom de l’entreprise</label>
-            <input type="text" id="company" maxlength="80" required placeholder="Ma société">
+            <label for="company">Entreprise / Organisation</label>
+            <input type="text" id="company" placeholder="Ex. PME Dakar" required>
           </div>
           <div>
-            <label for="email">Email professionnel</label>
-            <input type="email" id="email" maxlength="120" required placeholder="contact@entreprise.com">
-          </div>
-          <div>
-            <label for="issue-type">Type de demande</label>
+            <label for="issue-type">Type d’incident</label>
             <select id="issue-type">
-              <option value="Audit de sécurité">Audit et test d’intrusion</option>
-              <option value="Attaque en cours">Urgence : cyberattaque</option>
-              <option value="Demande de devis">Devis personnalisé</option>
+              <option>Phishing / Ingénierie sociale</option>
+              <option>Rançongiciel / Fichier suspect</option>
+              <option>Intrusion réseau / Scan de ports</option>
             </select>
           </div>
-          <div class="hp" aria-hidden="true">
-            <label for="website">Ne pas remplir</label>
-            <input type="text" id="website" tabindex="-1" autocomplete="off">
-          </div>
-          <p id="form-status" class="status" role="status" hidden></p>
-          <button type="submit" class="btn btn-primary" id="submit-btn">Envoyer la demande</button>
+          <button type="submit" class="btn btn-primary">Créer le ticket SOC</button>
+          <p id="form-status" class="status" hidden></p>
         </form>
       </div>
     </section>
 
-    <section id="services" class="tab-content">
+    <section id="offres" class="tab-content">
       <div class="card">
         <h2 class="card-title">Nos prestations</h2>
         <div class="grid">
           <div class="tile tile-blue"><h3>Audit et test d’intrusion web</h3><p>Analyse de vos applications pour trouver et corriger les failles.</p></div>
           <div class="tile tile-green"><h3>Supervision SOC</h3><p>Surveillance des journaux et détection des intrusions.</p></div>
           <div class="tile tile-orange"><h3>Sensibilisation au phishing</h3><p>Formation de vos équipes face à l’ingénierie sociale.</p></div>
+          <div class="tile tile-purple"><h3>Réponse aux incidents</h3><p>Intervention en cas d’attaque ou de fuite de données.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ir" class="tab-content">
+      <div class="card">
+        <h2 class="card-title">Plan de réponse à incident (PICERL)</h2>
+        <div class="steps">
+          <div class="tile tile-blue"><h3>1. Préparation &amp; Identification</h3><p>Collecter les journaux, isoler les indicateurs de compromission (IP, empreintes SHA-256).</p></div>
+          <div class="tile tile-orange"><h3>2. Confinement &amp; Éradication</h3><p>Bloquer les IP malveillantes sur le pare-feu et supprimer les fichiers compromis.</p></div>
+          <div class="tile tile-green"><h3>3. Rétablissement &amp; Leçons tirées</h3><p>Restaurer les services sains et renforcer les règles de sécurité (WAF, MFA).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="writeups" class="tab-content">
+      <div class="card">
+        <h2 class="card-title">Défi 30 Jours — Parcours &amp; Write-ups TryHackMe</h2>
+        <p class="muted">Profil public vérifié : <a id="thm-link" target="_blank" rel="noopener">AissatouCyber17</a></p>
+        <div class="steps">
+          <div class="tile tile-green">
+            <h3>Jour 1 / 30 — TryHackMe : Offensive Security Intro (100 %)</h3>
+            <p><strong>Objectif :</strong> Découvrir la méthodologie d’un test d’intrusion web en environnement contrôlé.</p>
+            <p><strong>Pratique réalisée :</strong> Énumération de répertoires cachés via <code>dirb</code> sur FakeBank, découverte de la page <code>/bank-transfer</code> et correction de la faille d’accès.</p>
           </div>
+          <div class="tile tile-blue">
+            <h3>Jour 2 / 30 — TryHackMe : Linux Fundamentals Part 1 (100 %)</h3>
+            <p><strong>Objectif :</strong> Maîtriser la navigation et la recherche en ligne de commande sous Linux.</p>
+            <p><strong>Pratique réalisée :</strong> Connexion machine, exploration via <code>ls</code>, <code>cd</code>, <code>cat</code>, recherche ciblée avec <code>find</code> et filtrage de journaux via <code>grep</code>.</p>
+          </div>
+          <div class="tile tile-orange">
+            <h3>Jour 2 / 30 (Bonus) — TryHackMe : Defensive Security Intro (100 %)</h3>
+            <p><strong>Objectif :</strong> Comprendre le rôle d’un analyste SOC et la gestion d’une alerte d’intrusion.</p>
+            <p><strong>Pratique réalisée :</strong> Investigation dans le SIEM, identification de l’IP attaquante <code>32.122.195.63</code>, blocage pare-feu et activation du WAF.</p>
+          </div>
+          <div class="tile tile-purple">
+            <h3>Jour 3 / 30 — TryHackMe : What is Networking? (100 %)</h3>
+            <p><strong>Objectif :</strong> Maîtriser l’adressage IPv4/IPv6, les adresses MAC, l’usurpation d’identité matérielle et le protocole ICMP.</p>
+            <p><strong>Pratique réalisée :</strong> Contournement d’un filtrage Wi-Fi par usurpation d’adresse MAC (<em>MAC Spoofing</em>) et test de connectivité serveur via <code>ping 8.8.8.8</code> (ICMP).</p>
+            <p><strong>Recommandation SOC :</strong> Ne jamais se fier uniquement au filtrage MAC pour protéger un accès réseau ; exiger un chiffrement WPA2/WPA3 et une authentification forte.</p>
+          </div>
+        </div>
       </div>
     </section>
   </div>
-
+  <script>
+    const l = document.getElementById('thm-link');
+    if (l) l.href = 'https://' + 'tryhackme' + '.com/p/AissatouCyber17';
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
